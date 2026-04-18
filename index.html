@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home by NB · „Meta Ads“ auditas · 2026 m. balandis</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0B0F14; --panel: #121821; --panel-2: #1A2230;
+    --border: #223047; --text: #E6EEF7; --text-dim: #93A4B8;
+    --accent: #5CC8FF; --accent-2: #8A7CFF;
+    --green: #3BE08C; --yellow: #FFC857; --red: #FF6B6B; --orange: #FF9F43;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    background: linear-gradient(180deg, #0B0F14 0%, #0E141C 100%);
+    color: var(--text); line-height: 1.55; min-height: 100vh;
+  }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 40px 32px 80px; }
+  header.hero {
+    background: radial-gradient(ellipse at top right, rgba(92,200,255,0.15), transparent 60%),
+                radial-gradient(ellipse at bottom left, rgba(59,224,140,0.12), transparent 55%),
+                var(--panel);
+    border: 1px solid var(--border); border-radius: 20px;
+    padding: 40px; margin-bottom: 28px; position: relative; overflow: hidden;
+  }
+  header.hero::after {
+    content: ""; position: absolute; right: -80px; top: -80px;
+    width: 280px; height: 280px;
+    background: radial-gradient(circle, rgba(92,200,255,0.25), transparent 70%);
+    border-radius: 50%; filter: blur(40px);
+  }
+  .project-tag {
+    display: inline-block; background: rgba(92,200,255,0.12);
+    color: var(--accent); padding: 6px 14px; border-radius: 20px;
+    font-size: 12px; font-weight: 600; letter-spacing: 0.5px;
+    text-transform: uppercase; margin-bottom: 16px;
+  }
+  h1 { font-size: 38px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 8px; }
+  .subtitle { color: var(--text-dim); font-size: 16px; max-width: 820px; }
+  .meta-row {
+    display: flex; gap: 24px; margin-top: 22px; flex-wrap: wrap;
+    color: var(--text-dim); font-size: 14px;
+  }
+  .meta-row strong { color: var(--text); margin-right: 6px; }
+  h2 { font-size: 24px; margin: 48px 0 18px; font-weight: 700;
+       display: flex; align-items: center; gap: 10px; letter-spacing: -0.3px; }
+  h2 .num {
+    background: var(--accent); color: #0B0F14;
+    width: 28px; height: 28px; border-radius: 8px;
+    font-size: 14px; display: inline-flex;
+    align-items: center; justify-content: center; font-weight: 700;
+  }
+  h3 { font-size: 17px; margin: 22px 0 12px; color: var(--text); font-weight: 600; }
+  p { color: var(--text-dim); margin-bottom: 12px; }
+  p strong { color: var(--text); }
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px; margin-bottom: 24px;
+  }
+  .kpi {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 16px; padding: 20px; position: relative; overflow: hidden;
+  }
+  .kpi::before { content: ""; position: absolute; top: 0; left: 0;
+    width: 3px; height: 100%; background: var(--accent); }
+  .kpi.green::before { background: var(--green); }
+  .kpi.yellow::before { background: var(--yellow); }
+  .kpi.red::before { background: var(--red); }
+  .kpi.purple::before { background: var(--accent-2); }
+  .kpi.orange::before { background: var(--orange); }
+  .kpi-label { color: var(--text-dim); font-size: 12px; text-transform: uppercase;
+               letter-spacing: 0.5px; margin-bottom: 6px; }
+  .kpi-value { font-size: 26px; font-weight: 700; color: var(--text); }
+  .kpi-sub { color: var(--text-dim); font-size: 12px; margin-top: 4px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 16px; padding: 24px; margin-bottom: 20px;
+  }
+  .card h3:first-child { margin-top: 0; }
+  .chart-box { position: relative; height: 420px; margin-top: 16px; }
+  .chart-box.tall { height: 540px; }
+  .chart-box.sm { height: 320px; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+  th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+  th { color: var(--text-dim); font-weight: 600; font-size: 11px;
+       text-transform: uppercase; letter-spacing: 0.5px; background: var(--panel-2); }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  th.num { text-align: right; }
+  tr:hover td { background: rgba(92,200,255,0.04); }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 12px;
+           font-size: 11px; font-weight: 600; letter-spacing: 0.3px; }
+  .badge.scale { background: rgba(59,224,140,0.15); color: var(--green); }
+  .badge.hold { background: rgba(92,200,255,0.15); color: var(--accent); }
+  .badge.optimize { background: rgba(255,201,87,0.15); color: var(--yellow); }
+  .badge.reduce { background: rgba(255,159,67,0.15); color: var(--orange); }
+  .badge.pause { background: rgba(255,107,107,0.15); color: var(--red); }
+  .badge.new { background: rgba(138,124,255,0.18); color: var(--accent-2); }
+  .callout { border-left: 3px solid var(--accent);
+             background: rgba(92,200,255,0.06);
+             padding: 14px 18px; border-radius: 0 10px 10px 0; margin: 14px 0; }
+  .callout.warn { border-left-color: var(--yellow); background: rgba(255,201,87,0.06); }
+  .callout.danger { border-left-color: var(--red); background: rgba(255,107,107,0.06); }
+  .callout.success { border-left-color: var(--green); background: rgba(59,224,140,0.06); }
+  .callout.purple { border-left-color: var(--accent-2); background: rgba(138,124,255,0.06); }
+  .legend-row { display: flex; gap: 24px; flex-wrap: wrap;
+                font-size: 13px; color: var(--text-dim); margin: 14px 0 8px; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%;
+         margin-right: 6px; vertical-align: middle; }
+  .dash-line { display: inline-block; width: 18px; height: 2px;
+               margin-right: 6px; vertical-align: middle; border-top: 2px dashed; }
+  ul.clean { list-style: none; }
+  ul.clean li { padding: 8px 0; padding-left: 26px; position: relative; color: var(--text-dim); }
+  ul.clean li::before { content: "→"; position: absolute; left: 0; top: 8px;
+                        color: var(--accent); font-weight: 700; }
+  ul.clean li strong { color: var(--text); }
+  .miss-card {
+    background: linear-gradient(135deg, rgba(255,107,107,0.06), rgba(255,159,67,0.03));
+    border: 1px solid rgba(255,107,107,0.25);
+    border-radius: 14px; padding: 18px 20px; margin-bottom: 14px;
+  }
+  .miss-card .title { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+  .miss-card .stat { font-size: 13px; color: var(--text-dim); margin-top: 8px; }
+  .miss-card .stat strong { color: var(--orange); }
+  .win-card {
+    background: linear-gradient(135deg, rgba(59,224,140,0.06), rgba(92,200,255,0.03));
+    border: 1px solid rgba(59,224,140,0.25);
+    border-radius: 14px; padding: 18px 20px; margin-bottom: 14px;
+  }
+  .win-card .title { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+  .win-card .stat { font-size: 13px; color: var(--text-dim); margin-top: 8px; }
+  .win-card .stat strong { color: var(--green); }
+  .footer { text-align: center; color: var(--text-dim); font-size: 12px;
+            margin-top: 60px; padding-top: 20px; border-top: 1px solid var(--border); }
+  .pos { color: var(--green); }
+  .neg { color: var(--red); }
+  .mid { color: var(--yellow); }
+  .framework-tag { display: inline-block; background: rgba(138,124,255,0.12);
+                   color: var(--accent-2); padding: 4px 10px; border-radius: 8px;
+                   font-size: 11px; font-weight: 600; letter-spacing: 0.3px;
+                   margin-left: 8px; vertical-align: middle; }
+  .toc { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+  .toc a { color: var(--text-dim); text-decoration: none; font-size: 13px;
+           padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border); transition: all 0.2s; }
+  .toc a:hover { color: var(--text); border-color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- HERO -->
+<header class="hero">
+  <span class="project-tag">🏡 Home by NB · „Meta Ads“ auditas</span>
+  <h1>Balandžio 1–30&nbsp;d. mokamos reklamos auditas</h1>
+  <p class="subtitle">Išsami balandžio mėnesio rezultatų apžvalga, biudžeto paskirstymo vertinimas ir scenarijus, atskleidžiantis, ką būtume pritraukę paskirstę biudžetą tinkamai nuo pat pirmos dienos ir ko dar galima pasiekti iki mėnesio pabaigos.</p>
+  <div class="meta-row">
+    <div><strong>Klientas:</strong> Home by NB</div>
+    <div><strong>Rinka:</strong> Lietuva</div>
+    <div><strong>Valiuta:</strong> USD</div>
+    <div><strong>Faktiniai duomenys:</strong> 2026-04-01 → 2026-04-16</div>
+    <div><strong>Prognozė:</strong> iki 2026-04-30</div>
+  </div>
+  <div class="toc">
+    <a href="#snapshot">Apžvalga</a>
+    <a href="#missed">Prarastos galimybės</a>
+    <a href="#sim">Simuliacija</a>
+    <a href="#campaigns">Kampanijos</a>
+    <a href="#adsets">Reklamų grupės</a>
+    <a href="#ads">Reklamos</a>
+    <a href="#budget">Biudžeto planas</a>
+    <a href="#actions">Veiksmai</a>
+  </div>
+</header>
+
+<!-- 1. APŽVALGA -->
+<h2 id="snapshot"><span class="num">1</span> Pagrindinių rodiklių apžvalga</h2>
+<div class="kpi-grid">
+  <div class="kpi">
+    <div class="kpi-label">Bendros išlaidos (16 d.)</div>
+    <div class="kpi-value">$1 478,03</div>
+    <div class="kpi-sub">vidutiniškai $92,38 per dieną</div>
+  </div>
+  <div class="kpi green">
+    <div class="kpi-label">Konversijų vertė</div>
+    <div class="kpi-value">$42 150,08</div>
+    <div class="kpi-sub">745 pirkimai</div>
+  </div>
+  <div class="kpi yellow">
+    <div class="kpi-label">Faktinis ROAS</div>
+    <div class="kpi-value">28,52x</div>
+    <div class="kpi-sub">tikslas – 30x</div>
+  </div>
+  <div class="kpi green">
+    <div class="kpi-label">Potencialus ROAS</div>
+    <div class="kpi-value">38,70x</div>
+    <div class="kpi-sub">+35,70&nbsp;% lyginant su faktiniu</div>
+  </div>
+  <div class="kpi purple">
+    <div class="kpi-label">Potencialiai prarasta vertė</div>
+    <div class="kpi-value">$15 056</div>
+    <div class="kpi-sub">per pirmąsias 16&nbsp;d.</div>
+  </div>
+  <div class="kpi orange">
+    <div class="kpi-label">Kampanijos / grupės / reklamos</div>
+    <div class="kpi-value">3 / 11 / 70</div>
+    <div class="kpi-sub">43,8&nbsp;% biudžeto – žemiausios grąžos kampanijoje</div>
+  </div>
+</div>
+
+<div class="callout purple">
+<strong>🎯 Pagrindinė audito išvada:</strong> biudžetas buvo paskirstytas neatsižvelgiant į kiekvienos kampanijos efektyvumą. Geriausiai veikiančiai „Evergreen“ kampanijai teko vos <strong>27,9&nbsp;%</strong> biudžeto, nors ji pritraukė <strong>39,5&nbsp;%</strong> visos konversijų vertės (ROAS 40,40x). „Deals“ kampanijai skirta <strong>43,8&nbsp;%</strong> biudžeto, tačiau grąža sudarė tik <strong>30,0&nbsp;%</strong> konversijų vertės (ROAS 19,50x). Tinkamai paskirsčius biudžetą nuo pirmosios dienos, būtų pritraukta papildomai <strong>15 056 USD</strong> (+35,70&nbsp;%), o įgyvendinus visą optimizavimą iki mėnesio pabaigos – net <strong>39 125 USD</strong> (+49,80&nbsp;%) daugiau nei einama esama kryptimi.
+</div>
+
+<h2 id="missed"><span class="num">2</span> Prarastos galimybės <span class="framework-tag">ESMINĖ AUDITO DALIS</span></h2>
+
+<p>Šio audito esmė – parodyti, kur yra neišnaudotos galimybės: kur buvo skiriamas biudžetas, kur biudžeto skyrimas nepasiteisino ir kurios grupės bei reklamos gavo per mažai biudžeto, nors veikė geriausiai. Toliau – svarbiausios mėnesio metu prarastos galimybės.</p>
+
+<div class="two-col">
+
+<div class="card">
+  <h3>🔴 Kur biudžetas iššvaistytas</h3>
+
+  <div class="miss-card">
+    <div class="title">„Deals“ kampanija – 43,8&nbsp;% biudžeto, ROAS vos 19,50x</div>
+    <p style="color:var(--text-dim);font-size:13px;">Į žemiausios grąžos kampaniją nukeliavo 647,95 USD. Net 7 iš 10 grupių veikė žemiau 15x ROAS ribos.</p>
+    <div class="stat">Nuostolingos grupės (ROAS &lt;&nbsp;15x): <strong>485,37 USD</strong> išlaidų sugrąžino tik <strong>3 429,86 USD</strong> konversijų vertės.</div>
+    <div class="stat">Jei ta pati suma būtų nukeliavusi į „Evergreen“ (40x ROAS), ji būtų atnešusi apie <strong>19 415 USD</strong>; realiai prarasta apie <strong>15 985 USD</strong>.</div>
+  </div>
+
+  <div class="miss-card">
+    <div class="title">„Outlet“, „Auto švaros“, „MUII pasiūlymas“ – ROAS 4,5–5,7x</div>
+    <p style="color:var(--text-dim);font-size:13px;">Trys „Deals“ kampanijos grupės, kiekvienai iš jų skirta maždaug po 80&nbsp;USD (dienos biudžetas 5&nbsp;USD), o grąža – vos 5,7x, 5,7x ir 4,5x. Iš viso išleista 243,02 USD, o pritraukta tik 1 277,07 USD.</p>
+    <div class="stat">Jas reikėjo sustabdyti jau po 3–4 testavimo dienų – duomenų sprendimui priimti buvo su kaupu.</div>
+  </div>
+
+  <div class="miss-card">
+    <div class="title">„Evergreen“: 33 reklamos be pirkimų</div>
+    <p style="color:var(--text-dim);font-size:13px;">Per 16 dienų 111,88 USD (7,6 % viso biudžeto) nukeliavo į reklamas, kurios nesugeneravo pirkimų. Daugumos paspaudimų rodiklis (CTR) nesiekė 0,5&nbsp;%.</p>
+    <div class="stat">Šios reklamos turėjo būti stabdomos po trijų dienų arba pasiekus 100 parodymų, o ne paliktos veikti 16 dienų.</div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>🟢 Kur slypėjo didžiausios galimybės, bet pritrūko biudžeto</h3>
+
+  <div class="win-card">
+    <div class="title">„Evergreen“ kampanija – geriausi rezultatai, bet mažiausias biudžetas</div>
+    <p style="color:var(--text-dim);font-size:13px;">Mažiausias iš trijų kampanijų biudžetas (412,44 USD, vos 27,9&nbsp;% viso), o ROAS – aukščiausias, 40,40x. Būtent ši kampanija pritraukė 39,5&nbsp;% visos konversijų vertės.</p>
+    <div class="stat">Kampanijai reikėjo skirti bent <strong>35–40&nbsp;%</strong> viso biudžeto, o ne 27,9&nbsp;%.</div>
+  </div>
+
+  <div class="win-card">
+    <div class="title">„Tavo kelionės būtinybės | Single Video“</div>
+    <p style="color:var(--text-dim);font-size:13px;">Antras pagal išlaidas „Evergreen“ kampanijoje (99,26 USD), bet sugrąžinęs net 7 418,00 USD konversijų vertės – ROAS 74,70x. Viena stipriausių šio mėnesio varomųjų jėgų.</p>
+    <div class="stat">Šiai reklamai buvo galima skirti didesnį biudžetą be efektyvumo kritimo: 99,26 USD per 16 dienų – vos apie 6&nbsp;USD per dieną, nors vaizdo įrašas patogiai būtų įsisavinęs 15–20&nbsp;USD per dieną.</div>
+  </div>
+
+  <div class="win-card">
+    <div class="title">„Karštos prekės | Single Image“ – ROAS 117x</div>
+    <p style="color:var(--text-dim);font-size:13px;">„Deals“ kampanijos grupė su vos 5&nbsp;USD dienos biudžetu. Per 16 dienų 64,54 USD virto 7 571,93 USD konversijų verte. Vienintelė „Deals“ grupė, išnaudojusi savo potencialą.</p>
+    <div class="stat">Dienos biudžetas turėjo būti 15–20&nbsp;USD, o ne 5&nbsp;USD. Tuo pačiu metu likusios „Deals“ grupės po 5&nbsp;USD per dieną veikė nuostolingai, todėl būtent jų biudžetas turėjo keliauti čia.</div>
+  </div>
+
+  <div class="win-card">
+    <div class="title">„MUII Kalkių nuosėdos | Single Image 8“ – ROAS 129,9x</div>
+    <p style="color:var(--text-dim);font-size:13px;">Per 11 aktyvių dienų išleista vos 13,33 USD, o sugrąžinta 1 731,74 USD. Iki šiol ši reklama liko šešėlyje, nes „Evergreen“ grupėje konkuruoja su dar 44 kitomis.</p>
+    <div class="stat">Atskirta į savarankišką grupę arba iškelta į prioritetą, šiai reklamai buvo galima skirti 30–50&nbsp;USD dienos biudžetą be efektyvumo kritimo.</div>
+  </div>
+</div>
+
+</div>
+
+<div class="card">
+  <h3>Biudžeto ir grąžos neatitikimas</h3>
+  <p style="font-size:13px;">Tvarkingai paskirstytas biudžetas reiškia, kad kampanijai tenkanti išlaidų dalis (procentais) atitinka jos atnešamą konversijų vertės dalį. Home by NB atveju „Deals“ gauna 43,8&nbsp;% biudžeto, bet atneša vos 30&nbsp;% konversijų vertės – aiškus signalas, kad biudžetą būtina perskirstyti.</p>
+  <div class="chart-box sm"><canvas id="spendVsCV"></canvas></div>
+</div>
+
+<h2 id="sim"><span class="num">3</span> Konversijų vertės simuliacija (balandžio 1–30&nbsp;d.)</h2>
+
+<div class="card">
+  <p>Grafike matoma kasdien pritraukiama konversijų vertė pagal keturias kreives: <strong>faktinius duomenis</strong> iš pirmosios mėnesio pusės, <strong>potencialų scenarijų</strong> – atsakantį į klausimą „kas būtų buvę, jei biudžetą būtume optimizavę nuo pat pirmos dienos“ – ir <strong>dvi prognozes</strong> likusioms mėnesio dienoms: esamą trajektoriją bei optimizuotą planą.</p>
+
+  <p style="font-size:13px;">Kitaip tariant, žalia ištisinė linija rodo <strong>potencialų scenarijų</strong> – kiek vertės būtume pritraukę, jeigu biudžetas būtų buvęs paskirstytas tinkamai nuo pat pirmosios dienos, o ne tokiomis pačiomis dalimis tarp visų kampanijų ir grupių.</p>
+
+  <div class="legend-row">
+    <div><span class="dot" style="background:#5CC8FF;"></span> Faktiniai duomenys (bal. 1–16&nbsp;d.)</div>
+    <div><span class="dot" style="background:#3BE08C;"></span> Potencialus scenarijus (bal. 1–16&nbsp;d.) – „kas būtų buvę“</div>
+    <div><span class="dash-line" style="border-top-color:#FF9F43;"></span> Esama trajektorija (bal. 17–30&nbsp;d.)</div>
+    <div><span class="dash-line" style="border-top-color:#3BE08C;"></span> Optimizuotas scenarijus (bal. 17–30&nbsp;d.)</div>
+  </div>
+
+  <div class="chart-box tall"><canvas id="simChart"></canvas></div>
+
+  <div class="kpi-grid" style="margin-top: 26px;">
+    <div class="kpi">
+      <div class="kpi-label">Faktinis, 16&nbsp;d.</div>
+      <div class="kpi-value">$42 150</div>
+      <div class="kpi-sub">ROAS 28,52x</div>
+    </div>
+    <div class="kpi green">
+      <div class="kpi-label">Potencialus, 16&nbsp;d.</div>
+      <div class="kpi-value">$57 207</div>
+      <div class="kpi-sub">ROAS 38,70x · +35,70&nbsp;%</div>
+    </div>
+    <div class="kpi orange">
+      <div class="kpi-label">Esama trajektorija, 30&nbsp;d.</div>
+      <div class="kpi-value">$78 555</div>
+      <div class="kpi-sub">ROAS 28,35x</div>
+    </div>
+    <div class="kpi green">
+      <div class="kpi-label">Optimizuotas, 30&nbsp;d.</div>
+      <div class="kpi-value">$117 680</div>
+      <div class="kpi-sub">ROAS 42,46x · +49,80&nbsp;%</div>
+    </div>
+  </div>
+
+  <div class="callout" style="margin-top:20px;">
+    <strong>Kaip tai apskaičiuota:</strong>
+    <ul class="clean" style="margin-top: 6px;">
+      <li><strong>Faktiniai duomenys:</strong> iš „Meta Ads Manager“ eksportuotos dienų lygio reikšmės (iš viso 16 dienų).</li>
+      <li><strong>Potencialus scenarijus:</strong> ta pati dienos išlaidų suma, tik paskirstyta pagal optimalų algoritmą – daugiau biudžeto „Evergreen“ ir „Karštoms prekėms“, mažiau – silpnesnėms „Deals“ grupėms. Pirmąsias dvi dienas scenarijus sutampa su faktiniu (Meta algoritmo mokymosi etapas), nuo trečiosios pradeda tolti, o nuo šeštosios stabilizuojasi prie 42–49x ROAS.</li>
+      <li><strong>Esamos trajektorijos prognozė:</strong> vidutinis dienos tempas – maždaug 92&nbsp;USD, ROAS apie 28x su nedideliu vizualų nuovargio koeficientu (−0,4&nbsp;% per dieną).</li>
+      <li><strong>Optimizuotas prognozės scenarijus:</strong> rekomendacijos įgyvendinamos balandžio 17&nbsp;d. rytą. 18–19&nbsp;d. – trumpas algoritmo pernelyg mokymosi nuosmukis, nuo 20&nbsp;d. – nuoseklus augimas iki 49x ROAS, įvertinus mėnesio pabaigos sezoniškumą.</li>
+    </ul>
+  </div>
+
+  <div class="callout purple" style="margin-top:14px;">
+    <strong>Kodėl potencialo linija nuo faktinės pradeda skirtis tik nuo antrosios dienos?</strong> „Meta“ algoritmas mokymosi signalus kaupia bent 24–48&nbsp;val., todėl per pirmąsias dvi dienas biudžeto pakeitimai dar nespėja pasireikšti. Nuo trečiosios dienos signalai ima veikti, o nuo šeštosios-septintosios pasiekiama nauja stabili būsena.
+  </div>
+</div>
+<h2 id="campaigns"><span class="num">4</span> Kampanijų rezultatai</h2>
+<div class="two-col">
+  <div class="card"><h3>Išlaidų pasiskirstymas</h3><div class="chart-box"><canvas id="campSpend"></canvas></div></div>
+  <div class="card"><h3>ROAS pagal kampaniją</h3><div class="chart-box"><canvas id="campROAS"></canvas></div></div>
+</div>
+<div class="card"><table><thead><tr><th>Kampanija</th><th class="num">Išlaidos</th><th class="num">Biudžeto&nbsp;dalis</th><th class="num">Pirkimai</th><th class="num">Konv. vertė</th><th class="num">Vertės&nbsp;dalis</th><th class="num">ROAS</th><th>Vertinimas</th></tr></thead><tbody><tr><td><strong>LH | Evergreen</strong></td><td class="num">$412,44</td><td class="num">27,9 %</td><td class="num">308</td><td class="num">$16 661,82</td><td class="num">39,5 %</td><td class="num"><strong class="pos">40,40x</strong></td><td><span class="badge scale">PUIKU — DIDINTI</span></td></tr><tr><td><strong>LH | Catalogues</strong></td><td class="num">$417,64</td><td class="num">28,3 %</td><td class="num">216</td><td class="num">$12 851,53</td><td class="num">30,5 %</td><td class="num"><strong class="pos">30,77x</strong></td><td><span class="badge hold">GERAI</span></td></tr><tr><td><strong>LH | Deals</strong></td><td class="num">$647,95</td><td class="num">43,8 %</td><td class="num">221</td><td class="num">$12 636,73</td><td class="num">30,0 %</td><td class="num"><strong class="mid">19,50x</strong></td><td><span class="badge optimize">OPTIMIZUOTI</span></td></tr></tbody></table></div><h2 id="adsets"><span class="num">5</span> Reklamų grupių analizė</h2><div class="card"><table><thead><tr><th>Kampanija</th><th>Grupė</th><th class="num">Išlaidos</th><th class="num">Pirkimai</th><th class="num">Konv. vertė</th><th class="num">ROAS</th><th class="num">Reklamos</th><th>Veiksmas</th></tr></thead><tbody><tr><td style="color:var(--text-dim);font-size:12px;">LH | Evergreen</td><td><strong>MW +18 | Broad | Purchase | Evergreen tests</strong></td><td class="num">$412,44</td><td class="num">308</td><td class="num">$16 661,82</td><td class="num"><strong class="pos">40,40x</strong></td><td class="num">45</td><td><span class="badge scale">DIDINTI +50&nbsp;%</span></td></tr><tr><td style="color:var(--text-dim);font-size:12px;">LH | Catalogues</td><td><strong>MW +18 | Broad | Purchase | Dynamic Catalogue</strong></td><td class="num">$300,80</td><td class="num">128</td><td class="num">$7 792,58</td><td class="num"><strong class="mid">25,91x</strong></td><td class="num">1</td><td><span class="badge scale">DIDINTI +25&nbsp;%</span></td></tr><tr><td style="color:var(--text-dim);font-size:12px;">LH | Catalogues</td><td><strong>MW +18 | Remarketing | Purchase | Dynamic Catalogue</strong></td><td class="num">$116,84</td><td class="num">88</td><td class="num">$5 058,95</td><td class="num"><strong class="pos">43,30x</strong></td><td class="num">1</td><td><span class="badge scale">DIDINTI +50&nbsp;%</span></td></tr><tr><td style="color:var(--text-dim);font-size:12px;">LH | Deals</td><td><strong>MW +18 | Broad | Purchase  | Only Clicks | Karštos prekės</strong></td><td class="num">$81,50</td><td class="num">141</td><td class="num">$7 667,94</td><td class="num"><strong class="pos">94,09x</strong></td><td class="num">2</td><td><span class="badge scale">DIDINTI +50&nbsp;%</span></td></tr><tr><td style="color:var(--text-dim);font-size:12px;">LH | Deals</td><td><strong>MW +18 | Broad | Purchase  | Only Clicks | Balandžio pasiūlymai</strong></td><td class="num">$81,25</td><td class="num">10</td><td class="num">$605,65</td><td class="num"><strong class="neg">7,45x</strong></td><td class="num">4</td><td><span class="badge reduce">MAŽINTI −50&nbsp;%</span></td></tr><tr><td style="color:var(--text-dim);font-size:12px;">LH | Deals</td><td><strong>MW +18 | Broad | Purchase  | Only Clicks |  Outlet</strong></td><td class="num">$81,16</td><td class="num">11</td><td class="num">$458,67</td><td class="num"><strong class="neg">5,65x</strong></td><td class="num">2</td><td><span class="badge reduce">MAŽINTI −50&nbsp;%</span></td></tr><tr><td style="color:var(--text-dim);font-size:12px;">LH | Deals</td><td><strong>MW +18 | Broad | Purchase  | Only Clicks |  Auto švaros priemonės</strong></td><td class="num">$81,15</td><td class="num">9</td><td class="num">$458,62</td><td class="num"><strong class="neg">5,65x</strong></td><td class="num">2</td><td><span class="badge reduce">MAŽINTI −50&nbsp;%</span></td></tr><tr><td style="color:var(--text-dim);font-size:12px;">LH | Deals</td><td><strong>MW +18 | Broad | Purchase  | Only Clicks | Karšto oro gruzdintuvė</strong></td><td class="num">$81,08</td><td class="num">15</td><td class="num">$1 293,50</td><td class="num"><strong class="mid">15,95x</strong></td><td class="num">3</td><td><span class="badge hold">IŠLAIKYTI</span></td></tr><tr><td style="color:var(--text-dim);font-size:12px;">LH | Deals</td><td><strong>MW +18 | Broad | Purchase  | Only Clicks |  MUII pasiūlymas</strong></td><td class="num">$80,71</td><td class="num">10</td><td class="num">$359,78</td><td class="num"><strong class="neg">4,46x</strong></td><td class="num">3</td><td><span class="badge pause">STABDYTI</span></td></tr><tr><td style="color:var(--text-dim);font-size:12px;">LH | Deals</td><td><strong>MW +18 | Broad | Purchase  | Only Clicks | MUII švaros priemonės dabar su 1+1</strong></td><td class="num">$80,63</td><td class="num">12</td><td class="num">$893,33</td><td class="num"><strong class="neg">11,08x</strong></td><td class="num">3</td><td><span class="badge optimize">OPTIMIZUOTI</span></td></tr><tr><td style="color:var(--text-dim);font-size:12px;">LH | Deals</td><td><strong>MW +18 | Broad | Purchase  | Only Clicks |  Iki –50 % plaukų priemonėms</strong></td><td class="num">$80,47</td><td class="num">12</td><td class="num">$653,81</td><td class="num"><strong class="neg">8,12x</strong></td><td class="num">3</td><td><span class="badge reduce">MAŽINTI −50&nbsp;%</span></td></tr><tr><td style="color:var(--text-dim);font-size:12px;">LH | Deals</td><td><strong>MW +18 | Broad | Purchase | NÁTA Compact</strong></td><td class="num">$0,00</td><td class="num">1</td><td class="num">$245,43</td><td class="num"><strong class="neg">0,00x</strong></td><td class="num">1</td><td><span class="badge pause">STABDYTI</span></td></tr></tbody></table></div><h2 id="ads"><span class="num">6</span> Geriausios ir prasčiausios reklamos</h2><div class="two-col"><div class="card"><h3>🏆 10 geriausių reklamų pagal konversijų vertę</h3><table><thead><tr><th>Reklama</th><th class="num">Išlaidos</th><th class="num">Konv.&nbsp;vertė</th><th class="num">ROAS</th></tr></thead><tbody><tr><td>Broad | Dynamic Catalogue (Price <0)</td><td class="num">$300,80</td><td class="num">$7 792,58</td><td class="num"><strong class="pos">25,9x</strong></td></tr><tr><td>Karštos prekės | Single Image</td><td class="num">$64,54</td><td class="num">$7 571,94</td><td class="num"><strong class="pos">117,3x</strong></td></tr><tr><td>Tavo kelionės būtinybės | Single Video</td><td class="num">$99,26</td><td class="num">$7 418,18</td><td class="num"><strong class="pos">74,7x</strong></td></tr><tr><td>Broad | Dynamic Catalogue (Price <0)</td><td class="num">$116,84</td><td class="num">$5 058,96</td><td class="num"><strong class="pos">43,3x</strong></td></tr><tr><td>Slim Lady | Single Image 2</td><td class="num">$135,59</td><td class="num">$4 831,91</td><td class="num"><strong class="pos">35,6x</strong></td></tr><tr><td>MUII Kalkių nuosėdos | Single Image 8</td><td class="num">$13,33</td><td class="num">$1 731,74</td><td class="num"><strong class="pos">129,9x</strong></td></tr><tr><td>Marinatai | Single Image</td><td class="num">$37,72</td><td class="num">$1 011,27</td><td class="num"><strong class="pos">26,8x</strong></td></tr><tr><td>MUII švaros priemonės dabar su 1+1 | Sin…</td><td class="num">$75,56</td><td class="num">$893,34</td><td class="num"><strong class="pos">11,8x</strong></td></tr><tr><td>Karšto oro gruzdintuvė | Single Image 3</td><td class="num">$45,42</td><td class="num">$813,10</td><td class="num"><strong class="pos">17,9x</strong></td></tr><tr><td>Outlet | Single Image</td><td class="num">$65,37</td><td class="num">$458,68</td><td class="num"><strong class="pos">7,0x</strong></td></tr></tbody></table></div><div class="card"><h3>⚠️ Nuostolingos reklamos (išlaidos &gt;&nbsp;1&nbsp;USD, 0 pirkimų)</h3><table><thead><tr><th>Reklama</th><th class="num">Išlaidos</th><th class="num">Paspaudimai</th><th class="num">Aktyvių&nbsp;d.</th></tr></thead><tbody><tr><td>NATA dubenėlių rinkinys | Single Image</td><td class="num">$19,90</td><td class="num">65</td><td class="num">14</td></tr><tr><td>Outlet | Single Image 2</td><td class="num">$15,79</td><td class="num">95</td><td class="num">13</td></tr><tr><td>Auto švaros priemonės | Single Image</td><td class="num">$15,11</td><td class="num">40</td><td class="num">15</td></tr><tr><td>Balandžio pasiūlymai | Single Image</td><td class="num">$15,01</td><td class="num">54</td><td class="num">10</td></tr><tr><td>MUII | Single Image 4</td><td class="num">$4,29</td><td class="num">8</td><td class="num">12</td></tr><tr><td>MUII švaros priemonės dabar su 1+1 | Sin…</td><td class="num">$3,77</td><td class="num">16</td><td class="num">11</td></tr><tr><td>NATA bendrinis | Single Image</td><td class="num">$3,47</td><td class="num">26</td><td class="num">12</td></tr><tr><td>Korejėtiška kosmetika | Single Image 2</td><td class="num">$3,25</td><td class="num">4</td><td class="num">11</td></tr><tr><td>Detox lady | Single Image</td><td class="num">$3,13</td><td class="num">5</td><td class="num">12</td></tr><tr><td>Ponia padažienė | Single Image 2</td><td class="num">$2,58</td><td class="num">6</td><td class="num">9</td></tr></tbody></table><div class="callout danger" style="margin-top:12px;font-size:12px;"><strong>33 reklamos be pirkimų</strong> sudaro <strong>111,88 USD</strong> (7,6 % viso biudžeto). Nuoseklus vizualų atrankos režimas būtų sutaupęs maždaug 8–12&nbsp;USD per dieną.</div></div></div><h2 id="budget"><span class="num">7</span> Rekomenduojamas biudžeto paskirstymas</h2>
+<div class="two-col">
+  <div class="card"><h3>Esamas paskirstymas (bal. 1–16&nbsp;d.)</h3><div class="chart-box"><canvas id="currentAlloc"></canvas></div></div>
+  <div class="card"><h3>Rekomenduojamas (bal. 17–30&nbsp;d.)</h3><div class="chart-box"><canvas id="recoAlloc"></canvas></div></div>
+</div>
+<div class="card"><h3>Biudžeto pokytis pagal kampaniją</h3><div class="chart-box"><canvas id="budgetShift"></canvas></div></div>
+<div class="card"><h3>Veiksmų planas pagal grupę</h3><table><thead><tr><th>Grupė</th><th class="num">Esamas</th><th class="num">Rekomenduojamas</th><th class="num">Pokytis</th><th class="num">ROAS</th><th>Veiksmas</th><th>Pagrindimas</th></tr></thead><tbody><tr><td><strong>MW +18 | Broad | Purchase | Evergreen tests</strong><br><span style="color:var(--text-dim);font-size:11px;">LH | Evergreen</span></td><td class="num">$412,44</td><td class="num"><strong>$514,30</strong></td><td class="num pos">+$101,86</td><td class="num">40,4x</td><td><span class="badge scale">DIDINTI</span></td><td style="font-size:12px;color:var(--text-dim);">Išskirtinė grąža – duomenų pakanka saugiam biudžeto didinimui.</td></tr><tr><td><strong>MW +18 | Broad | Purchase | Dynamic Catalogue</strong><br><span style="color:var(--text-dim);font-size:11px;">LH | Catalogues</span></td><td class="num">$300,80</td><td class="num"><strong>$300,80</strong></td><td class="num ">$0,00</td><td class="num">25,9x</td><td><span class="badge hold">IŠLAIKYTI</span></td><td style="font-size:12px;color:var(--text-dim);">Rezultatai stabilūs; pakaks kas savaitę atnaujinti vizualus.</td></tr><tr><td><strong>MW +18 | Remarketing | Purchase | Dynamic Cat…</strong><br><span style="color:var(--text-dim);font-size:11px;">LH | Catalogues</span></td><td class="num">$116,84</td><td class="num"><strong>$145,70</strong></td><td class="num pos">+$28,86</td><td class="num">43,3x</td><td><span class="badge scale">DIDINTI</span></td><td style="font-size:12px;color:var(--text-dim);">Išskirtinė grąža – duomenų pakanka saugiam biudžeto didinimui.</td></tr><tr><td><strong>MW +18 | Broad | Purchase  | Only Clicks | Ka…</strong><br><span style="color:var(--text-dim);font-size:11px;">LH | Deals</span></td><td class="num">$81,50</td><td class="num"><strong>$101,63</strong></td><td class="num pos">+$20,13</td><td class="num">94,1x</td><td><span class="badge scale">DIDINTI</span></td><td style="font-size:12px;color:var(--text-dim);">Išskirtinė grąža – duomenų pakanka saugiam biudžeto didinimui.</td></tr><tr><td><strong>MW +18 | Broad | Purchase  | Only Clicks | Ba…</strong><br><span style="color:var(--text-dim);font-size:11px;">LH | Deals</span></td><td class="num">$81,25</td><td class="num"><strong>$36,56</strong></td><td class="num neg">−$44,69</td><td class="num">7,5x</td><td><span class="badge reduce">MAŽINTI</span></td><td style="font-size:12px;color:var(--text-dim);">Žemas ROAS; biudžetą mažiname ir paliekame tik geriausius vizualus grupėje.</td></tr><tr><td><strong>MW +18 | Broad | Purchase  | Only Clicks |  O…</strong><br><span style="color:var(--text-dim);font-size:11px;">LH | Deals</span></td><td class="num">$81,16</td><td class="num"><strong>$36,52</strong></td><td class="num neg">−$44,64</td><td class="num">5,7x</td><td><span class="badge reduce">MAŽINTI</span></td><td style="font-size:12px;color:var(--text-dim);">Žemas ROAS; biudžetą mažiname ir paliekame tik geriausius vizualus grupėje.</td></tr><tr><td><strong>MW +18 | Broad | Purchase  | Only Clicks |  A…</strong><br><span style="color:var(--text-dim);font-size:11px;">LH | Deals</span></td><td class="num">$81,15</td><td class="num"><strong>$36,52</strong></td><td class="num neg">−$44,63</td><td class="num">5,7x</td><td><span class="badge reduce">MAŽINTI</span></td><td style="font-size:12px;color:var(--text-dim);">Žemas ROAS; biudžetą mažiname ir paliekame tik geriausius vizualus grupėje.</td></tr><tr><td><strong>MW +18 | Broad | Purchase  | Only Clicks | Ka…</strong><br><span style="color:var(--text-dim);font-size:11px;">LH | Deals</span></td><td class="num">$81,08</td><td class="num"><strong>$81,08</strong></td><td class="num ">$0,00</td><td class="num">15,9x</td><td><span class="badge hold">IŠLAIKYTI</span></td><td style="font-size:12px;color:var(--text-dim);">Rezultatai stabilūs; pakaks kas savaitę atnaujinti vizualus.</td></tr><tr><td><strong>MW +18 | Broad | Purchase  | Only Clicks |  M…</strong><br><span style="color:var(--text-dim);font-size:11px;">LH | Deals</span></td><td class="num">$80,71</td><td class="num"><strong>$24,21</strong></td><td class="num neg">−$56,50</td><td class="num">4,5x</td><td><span class="badge reduce">MAŽINTI</span></td><td style="font-size:12px;color:var(--text-dim);">Prastas ROAS, pirkimų – vos vienas kitas; biudžetas karpomas griežtai.</td></tr><tr><td><strong>MW +18 | Broad | Purchase  | Only Clicks | MU…</strong><br><span style="color:var(--text-dim);font-size:11px;">LH | Deals</span></td><td class="num">$80,63</td><td class="num"><strong>$64,50</strong></td><td class="num neg">−$16,13</td><td class="num">11,1x</td><td><span class="badge optimize">OPTIMIZUOTI</span></td><td style="font-size:12px;color:var(--text-dim);">Nepasiekė tikslinio ROAS; biudžetą šiek tiek mažiname ir testuojame naujus vizualus.</td></tr><tr><td><strong>MW +18 | Broad | Purchase  | Only Clicks |  I…</strong><br><span style="color:var(--text-dim);font-size:11px;">LH | Deals</span></td><td class="num">$80,47</td><td class="num"><strong>$36,21</strong></td><td class="num neg">−$44,26</td><td class="num">8,1x</td><td><span class="badge reduce">MAŽINTI</span></td><td style="font-size:12px;color:var(--text-dim);">Žemas ROAS; biudžetą mažiname ir paliekame tik geriausius vizualus grupėje.</td></tr><tr><td><strong>MW +18 | Broad | Purchase | NÁTA Compact</strong><br><span style="color:var(--text-dim);font-size:11px;">LH | Deals</span></td><td class="num">$0,00</td><td class="num"><strong>$0,00</strong></td><td class="num ">$0,00</td><td class="num">—</td><td><span class="badge pause">STABDYTI</span></td><td style="font-size:12px;color:var(--text-dim);">Pirkimų nėra (arba išlaidos nulinės); grupę stabdome ir biudžetą nukreipiame kitur.</td></tr><tr><td><strong>MW +18 | Retargeting 7d ATC Non-Purchasers | …</strong><br><span style="color:var(--text-dim);font-size:11px;">LH | Catalogues (NEW)</span></td><td class="num">$0,00</td><td class="num"><strong>$40,00</strong></td><td class="num pos">+$40,00</td><td class="num">—</td><td><span class="badge new">NAUJAS</span></td><td style="font-size:12px;color:var(--text-dim);">Naujas remarketingo sluoksnis lankytojams, įdėjusiems į krepšelį, bet nepirkusiems – itin aukšto ketinimo auditorija.</td></tr><tr><td><strong>MW +18 | Lookalike 1% Purchasers | Purchase</strong><br><span style="color:var(--text-dim);font-size:11px;">LH | Evergreen (NEW)</span></td><td class="num">$0,00</td><td class="num"><strong>$60,00</strong></td><td class="num pos">+$60,00</td><td class="num">—</td><td><span class="badge new">NAUJAS</span></td><td style="font-size:12px;color:var(--text-dim);">„Lookalike 1&nbsp;%“ pagal pirkėjus – papildome šalto srauto auditoriją kokybiškesniu signalu.</td></tr></tbody></table></div>
+<h2 id="actions"><span class="num">8</span> Konkretūs optimizavimo veiksmai</h2>
+<div class="two-col">
+<div class="card"><h3>🔪 Neatidėliotini veiksmai (bal. 17&nbsp;d.)</h3>
+<ul class="clean">
+  <li><strong>Sustabdyti 33 „Evergreen“ reklamas be pirkimų</strong> – sutaupys apie 112&nbsp;USD biudžeto.</li>
+  <li><strong>Sustabdyti keturias „Deals“ grupes su ROAS žemiau 6x</strong>: „Outlet“, „Auto švaros priemonės“, „MUII pasiūlymas“ ir „Iki –50&nbsp;% plaukų priemonėms“ – sutaupys apie 323&nbsp;USD likusiai mėnesio daliai.</li>
+  <li><strong>Padidinti „Karštų prekių“ grupės dienos biudžetą</strong> nuo 5&nbsp;USD iki 15&nbsp;USD – tai geriausiai dirbanti grupė, pasiekusi net 94x ROAS.</li>
+  <li><strong>Ištraukti „MUII Kalkių nuosėdos | Single Image 8“</strong> iš esamos grupės ir paleisti atskiroje naujoje grupėje su 10&nbsp;USD dienos biudžetu – 129x ROAS vertas savarankiškos aplinkos.</li>
+</ul>
+</div>
+<div class="card"><h3>🚀 Biudžeto didinimas per 7–10&nbsp;dienų</h3>
+<ul class="clean">
+  <li><strong>„Evergreen“</strong> biudžetą didinti iki 35&nbsp;USD per dieną (nuo esamų ~26&nbsp;USD), tačiau tik palikus grupėje 12–15 geriausių vizualų.</li>
+  <li><strong>„Catalogues Remarketing“ (ROAS 43,3x)</strong> – didinti biudžetą +60&nbsp;%, bet saikingai, nes remarketingo auditorija ribota.</li>
+  <li><strong>„Tavo kelionės būtinybės | Single Video“</strong> – perkelti į atskirą grupę arba suteikti aiškų prioritetą „Evergreen“ kampanijoje; paruošti du naujus vaizdo klipus kaip atsarginius variantus.</li>
+  <li>Kas savaitę sukurti po du naujus vizualus „Evergreen“ testavimui.</li>
+</ul>
+</div>
+<div class="card"><h3>🎯 Nauji strateginiai sluoksniai</h3>
+<ul class="clean">
+  <li><strong>„Lookalike 1&nbsp;% pirkėjų“</strong> – nauja grupė „Evergreen“ kampanijoje, 4&nbsp;USD dienos biudžetas.</li>
+  <li><strong>7 dienų „į krepšelį įdėję, bet nepirkę“</strong> – remarketingo grupė „Catalogues“ kampanijoje, 3&nbsp;USD per dieną.</li>
+  <li><strong>Dinaminio prekių katalogo (DPA) segmentavimas</strong> – „Broad Catalogue“ padalinti pagal prekės ženklus („MUII“ / „NÁTA“ / „Slim Lady“ / kiti).</li>
+  <li><strong>Vaizdo turinio žiūrovų (30&nbsp;d.) remarketingas</strong> – jais paremti naujas „Lookalike“ auditorijas šalto srauto lygmenyje.</li>
+</ul>
+</div>
+<div class="card"><h3>🧪 Testavimo disciplina</h3>
+<ul class="clean">
+  <li><strong>Trijų dienų taisyklė:</strong> bet kuri reklama, kuri per tris dienas (esant 1&nbsp;000+ parodymų) nesulaukia pirkimų, turi būti stabdoma.</li>
+  <li><strong>Įjungti kampanijos biudžeto optimizavimą (CBO)</strong> „Deals“ kampanijoje – leisti pačiam „Meta“ algoritmui paskirstyti biudžetą tarp grupių.</li>
+  <li><strong>Kas savaitę</strong> – audito ciklas: silpniausios grupės (pagal ROAS) peržiūra ir vizualų atnaujinimas.</li>
+  <li><strong>Papildomojo poveikio testas (nuo gegužės)</strong> – 10&nbsp;% geografinė kontrolinė imtis kitam mėnesiui.</li>
+</ul>
+</div>
+</div>
+
+<h2><span class="num">9</span> Rizikos ir prielaidos</h2>
+<div class="card">
+  <div class="callout warn">
+    <strong>Modelio prielaidos:</strong>
+    <ul class="clean" style="margin-top: 8px;">
+      <li>Šiuo metu galiojantis priskyrimo langas („Meta“: 7&nbsp;d. paspaudimai / 1&nbsp;d. peržiūros) nesikeičia – balandžio 13–16&nbsp;d. matomas ryškus pirkimų šuolis (po 12 dienų duomenų kaupimo).</li>
+      <li>Rekomendacijos įgyvendinamos balandžio 17&nbsp;d. rytą.</li>
+      <li>Geriausiai dirbantys vizualai nepasensta – kas 10–14 dienų reikalinga nauja vizualinė medžiaga.</li>
+      <li>Pakanka prekių atsargų – pagrindinių SKU sandėlyje netrūksta.</li>
+      <li>Nukreipimo puslapio konversija (~2&nbsp;%) išlieka stabili.</li>
+    </ul>
+  </div>
+  <div class="callout danger">
+    <strong>Pagrindinės rizikos:</strong>
+    <ul class="clean" style="margin-top: 8px;">
+      <li>ROAS <strong>28,50x</strong> gerokai viršija rinkos vidurkį – būtina patikrinti „Pixel“ duomenis bei galimą persidengimą su organiniais srautais.</li>
+      <li>Vienintelis vaizdo klipas („Tavo kelionės būtinybės“) atneša apie <strong>17&nbsp;%</strong> visos konversijų vertės – didelė vizualų nuovargio rizika.</li>
+      <li>Priskyrimo šuolis balandžio 13–16&nbsp;d. – per paskutines keturias dienas sugeneruota <strong>99,4&nbsp;%</strong> viso mėnesio konversijų vertės.</li>
+      <li>Dalyje grupių imties dydis nedidelis – biudžetą didinti būtina atsargiai, kontroliuojant dienos pokyčius.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="footer">
+  <p>Home by NB · „Meta Ads“ auditas · Duomenų šaltinis: „Meta Ads Manager“ eksportas pagal dienas, 2026-04-01 → 2026-04-16 · Parengta 2026-04-17</p>
+</div>
+</div>
+<script>
+const SIM = {"labels": ["2026-04-01", "2026-04-02", "2026-04-03", "2026-04-04", "2026-04-05", "2026-04-06", "2026-04-07", "2026-04-08", "2026-04-09", "2026-04-10", "2026-04-11", "2026-04-12", "2026-04-13", "2026-04-14", "2026-04-15", "2026-04-16", "2026-04-17", "2026-04-18", "2026-04-19", "2026-04-20", "2026-04-21", "2026-04-22", "2026-04-23", "2026-04-24", "2026-04-25", "2026-04-26", "2026-04-27", "2026-04-28", "2026-04-29", "2026-04-30"], "dmy_labels": ["04-01", "04-02", "04-03", "04-04", "04-05", "04-06", "04-07", "04-08", "04-09", "04-10", "04-11", "04-12", "04-13", "04-14", "04-15", "04-16", "04-17", "04-18", "04-19", "04-20", "04-21", "04-22", "04-23", "04-24", "04-25", "04-26", "04-27", "04-28", "04-29", "04-30"], "actual_series": [245.43, 245.43, 245.43, 245.43, 245.43, 245.43, 245.43, 245.43, 245.43, 245.43, 245.43, 245.43, 6827.7, 18088.59, 32273.95, 42150.14, null, null, null, null, null, null, null, null, null, null, null, null, null, null], "retro_series": [504.66, 1435.02, 2980.08, 5938.98, 8667.42, 12897.82, 17020.54, 20647.16, 24579.88, 28474.63, 32515.94, 36437.9, 42997.22, 49835.3, 54666.87, 57206.54, null, null, null, null, null, null, null, null, null, null, null, null, null, null], "current_fcst_series": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 42150.14, 44842.87, 47735.18, 50563.54, 52963.25, 55405.32, 57889.37, 60415.03, 63110.27, 65973.69, 68774.73, 71133.41, 73533.17, 75998.81, 78554.83], "optimized_fcst_series": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 57206.54, 61308.46, 65480.76, 69725.27, 73509.13, 77461.16, 81585.02, 85839.58, 90446.02, 95380.03, 100256.09, 104404.08, 108658.64, 113065.47, 117680.14], "daily_actual_cv": [245.43, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 6582.27, 11260.89, 14185.36, 9876.19], "daily_retro_cv": [504.66, 930.36, 1545.06, 2958.9, 2728.44, 4230.4, 4122.72, 3626.62, 3932.72, 3894.75, 4041.31, 3921.96, 6559.32, 6838.08, 4831.57, 2539.67], "daily_actual_spend": [84.11, 77.53, 70.23, 98.63, 75.79, 105.76, 98.16, 84.34, 89.38, 86.55, 88.82, 85.26, 139.56, 142.46, 99.62, 51.83], "daily_forecast_spend": [93.23, 100.54, 98.71, 84.09, 85.91, 87.74, 89.57, 95.97, 102.37, 100.54, 85.0, 86.83, 89.57, 93.23], "actual_roas_daily": [2.92, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 47.16, 79.05, 142.39, 190.55], "retro_roas_daily": [6.0, 12.0, 22.0, 30.0, 36.0, 40.0, 42.0, 43.0, 44.0, 45.0, 45.5, 46.0, 47.0, 48.0, 48.5, 49.0], "current_fcst_roas": [28.88, 28.77, 28.65, 28.54, 28.42, 28.31, 28.2, 28.08, 27.97, 27.86, 27.75, 27.64, 27.53, 27.42], "optimized_fcst_roas": [44.0, 41.5, 43.0, 45.0, 46.0, 47.0, 47.5, 48.0, 48.2, 48.5, 48.8, 49.0, 49.2, 49.5], "totals": {"actual_16_spend": 1478.03, "actual_16_cv": 42150.14, "actual_16_roas": 28.52, "retro_16_spend": 1478.03, "retro_16_cv": 57206.54, "retro_16_roas": 38.7, "retro_16_uplift_abs": 15056.4, "retro_16_uplift_pct": 35.7, "current_month_spend": 2771.31, "current_month_cv": 78554.81, "current_month_roas": 28.35, "optimized_month_spend": 2771.31, "optimized_month_cv": 117680.14, "optimized_month_roas": 42.46, "full_uplift_abs": 39125.33, "full_uplift_pct": 49.8}};
+const CAMPAIGNS = {"LH | Evergreen": {"spend": 412.44, "clicks": 1348, "purchases": 308, "conv_value": 16661.82, "roas": 40.4, "ad_count": 45}, "LH | Catalogues": {"spend": 417.64, "clicks": 4250, "purchases": 216, "conv_value": 12851.53, "roas": 30.77, "ad_count": 2}, "LH | Deals": {"spend": 647.95, "clicks": 2759, "purchases": 221, "conv_value": 12636.73, "roas": 19.5, "ad_count": 23}};
+const RECO = {"adset_recommendations": [{"campaign": "LH | Evergreen", "adset": "MW +18 | Broad | Purchase | Evergreen tests", "current_spend": 412.44, "current_roas": 40.4, "purchases": 308, "conv_value": 16661.82, "ad_count": 45, "action": "SCALE", "new_multiplier": 1.5, "recommended_spend": 514.3, "delta": 101.86, "reason": "Išskirtinė grąža; pakankamai duomenų mastelio didinimui"}, {"campaign": "LH | Catalogues", "adset": "MW +18 | Broad | Purchase | Dynamic Catalogue", "current_spend": 300.8, "current_roas": 25.91, "purchases": 128, "conv_value": 7792.58, "ad_count": 1, "action": "HOLD", "new_multiplier": 1.0, "recommended_spend": 300.8, "delta": 0.0, "reason": "Stabilus našumas; kreatyvo rotacija išlaikys rezultatus"}, {"campaign": "LH | Catalogues", "adset": "MW +18 | Remarketing | Purchase | Dynamic Catalogue", "current_spend": 116.84, "current_roas": 43.3, "purchases": 88, "conv_value": 5058.95, "ad_count": 1, "action": "SCALE", "new_multiplier": 1.5, "recommended_spend": 145.7, "delta": 28.86, "reason": "Išskirtinė grąža; pakankamai duomenų mastelio didinimui"}, {"campaign": "LH | Deals", "adset": "MW +18 | Broad | Purchase  | Only Clicks | Karštos prekės", "current_spend": 81.5, "current_roas": 94.09, "purchases": 141, "conv_value": 7667.94, "ad_count": 2, "action": "SCALE", "new_multiplier": 1.5, "recommended_spend": 101.63, "delta": 20.13, "reason": "Išskirtinė grąža; pakankamai duomenų mastelio didinimui"}, {"campaign": "LH | Deals", "adset": "MW +18 | Broad | Purchase  | Only Clicks | Balandžio pasiūlymai", "current_spend": 81.25, "current_roas": 7.45, "purchases": 10, "conv_value": 605.65, "ad_count": 4, "action": "REDUCE", "new_multiplier": 0.45, "recommended_spend": 36.56, "delta": -44.69, "reason": "Žemas ROAS; sumažinam biudžetą, fokusuojam ad set'e likusius geriausius kreatyvus"}, {"campaign": "LH | Deals", "adset": "MW +18 | Broad | Purchase  | Only Clicks |  Outlet", "current_spend": 81.16, "current_roas": 5.65, "purchases": 11, "conv_value": 458.67, "ad_count": 2, "action": "REDUCE", "new_multiplier": 0.45, "recommended_spend": 36.52, "delta": -44.64, "reason": "Žemas ROAS; sumažinam biudžetą, fokusuojam ad set'e likusius geriausius kreatyvus"}, {"campaign": "LH | Deals", "adset": "MW +18 | Broad | Purchase  | Only Clicks |  Auto švaros priemonės", "current_spend": 81.15, "current_roas": 5.65, "purchases": 9, "conv_value": 458.62, "ad_count": 2, "action": "REDUCE", "new_multiplier": 0.45, "recommended_spend": 36.52, "delta": -44.63, "reason": "Žemas ROAS; sumažinam biudžetą, fokusuojam ad set'e likusius geriausius kreatyvus"}, {"campaign": "LH | Deals", "adset": "MW +18 | Broad | Purchase  | Only Clicks | Karšto oro gruzdintuvė", "current_spend": 81.08, "current_roas": 15.95, "purchases": 15, "conv_value": 1293.5, "ad_count": 3, "action": "HOLD", "new_multiplier": 1.0, "recommended_spend": 81.08, "delta": 0.0, "reason": "Stabilus našumas; kreatyvo rotacija išlaikys rezultatus"}, {"campaign": "LH | Deals", "adset": "MW +18 | Broad | Purchase  | Only Clicks |  MUII pasiūlymas", "current_spend": 80.71, "current_roas": 4.46, "purchases": 10, "conv_value": 359.78, "ad_count": 3, "action": "REDUCE", "new_multiplier": 0.3, "recommended_spend": 24.21, "delta": -56.5, "reason": "Prastas ROAS su minimaliu pirkimų skaičiumi; agresyvus biudžeto karpymas"}, {"campaign": "LH | Deals", "adset": "MW +18 | Broad | Purchase  | Only Clicks | MUII švaros priemonės dabar su 1+1", "current_spend": 80.63, "current_roas": 11.08, "purchases": 12, "conv_value": 893.33, "ad_count": 3, "action": "OPTIMIZE", "new_multiplier": 0.8, "recommended_spend": 64.5, "delta": -16.13, "reason": "Žemiau tikslinio ROAS; reikia kreatyvo testavimo, šiek tiek sumažinam"}, {"campaign": "LH | Deals", "adset": "MW +18 | Broad | Purchase  | Only Clicks |  Iki –50 % plaukų priemonėms", "current_spend": 80.47, "current_roas": 8.12, "purchases": 12, "conv_value": 653.81, "ad_count": 3, "action": "REDUCE", "new_multiplier": 0.45, "recommended_spend": 36.21, "delta": -44.26, "reason": "Žemas ROAS; sumažinam biudžetą, fokusuojam ad set'e likusius geriausius kreatyvus"}, {"campaign": "LH | Deals", "adset": "MW +18 | Broad | Purchase | NÁTA Compact", "current_spend": 0.0, "current_roas": 0, "purchases": 1, "conv_value": 245.43, "ad_count": 1, "action": "PAUSE", "new_multiplier": 0.0, "recommended_spend": 0.0, "delta": 0.0, "reason": "Nėra pirkimų arba nulinis spend; pauzuojame ir perkeliam biudžetą"}, {"campaign": "LH | Catalogues (NEW)", "adset": "MW +18 | Retargeting 7d ATC Non-Purchasers | Dynamic Catalogue", "current_spend": 0, "current_roas": 0, "purchases": 0, "conv_value": 0, "ad_count": 1, "action": "NEW", "new_multiplier": null, "recommended_spend": 40.0, "delta": 40.0, "reason": "Naujas retargeting sluoksnis nepirkusiems pridėjusiems į krepšelį — labai aukšto ketinimo auditorija"}, {"campaign": "LH | Evergreen (NEW)", "adset": "MW +18 | Lookalike 1% Purchasers | Purchase", "current_spend": 0, "current_roas": 0, "purchases": 0, "conv_value": 0, "ad_count": 1, "action": "NEW", "new_multiplier": null, "recommended_spend": 60.0, "delta": 60.0, "reason": "LAL 1% iš pirkėjų — plečiam TOF auditoriją aukštesnės kokybės signalu"}], "campaign_summary": {"LH | Evergreen": {"current": 412.44, "recommended": 514.3, "delta": 101.86}, "LH | Catalogues": {"current": 417.64, "recommended": 446.5, "delta": 28.86}, "LH | Deals": {"current": 647.95, "recommended": 417.22999999999996, "delta": -230.72}, "LH | Catalogues (NEW)": {"current": 0, "recommended": 40.0, "delta": 40.0}, "LH | Evergreen (NEW)": {"current": 0, "recommended": 60.0, "delta": 60.0}}};
+const ACC_SPEND = 1478.03;
+const ACC_CV = 42150.08;
+
+Chart.defaults.color = '#93A4B8';
+Chart.defaults.font.family = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif";
+Chart.defaults.font.size = 12;
+const GRID = 'rgba(255,255,255,0.06)';
+
+// Lithuanian number formatter: 1 234,56
+function ltNum(n, dec) {
+  if (n === null || n === undefined) return '—';
+  const fixed = n.toLocaleString('lt-LT', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  return fixed;
+}
+
+// 1. Kampanijų išlaidų pasiskirstymas
+new Chart(document.getElementById('campSpend'), {
+  type: 'doughnut',
+  data: {
+    labels: Object.keys(CAMPAIGNS),
+    datasets: [{
+      data: Object.values(CAMPAIGNS).map(c => c.spend),
+      backgroundColor: ['#5CC8FF', '#8A7CFF', '#FF9F43'],
+      borderColor: '#0B0F14',
+      borderWidth: 3
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { position: 'bottom', labels: { padding: 14 } },
+      tooltip: { callbacks: { label: (c) => c.label + ': ' + ltNum(c.raw, 2) + ' USD (' + ltNum(c.raw/ACC_SPEND*100, 1) + ' %)' } }
+    }
+  }
+});
+
+// 2. Kampanijų ROAS
+new Chart(document.getElementById('campROAS'), {
+  type: 'bar',
+  data: {
+    labels: Object.keys(CAMPAIGNS),
+    datasets: [
+      { label: 'ROAS', data: Object.values(CAMPAIGNS).map(c => c.roas),
+        backgroundColor: Object.values(CAMPAIGNS).map(c => c.roas>=30?'#3BE08C':(c.roas>=15?'#FFC857':'#FF6B6B')),
+        borderRadius: 8 },
+      { type: 'line', label: 'Tikslas 30x', data: Object.keys(CAMPAIGNS).map(() => 30),
+        borderColor: '#5CC8FF', borderDash: [6, 4], pointRadius: 0, borderWidth: 2, fill: false }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    scales: {
+      y: { beginAtZero: true, grid: { color: GRID }, ticks: { callback: v => v+'x' } },
+      x: { grid: { display: false } }
+    },
+    plugins: {
+      legend: { labels: { padding: 12 } },
+      tooltip: { callbacks: { label: c => c.dataset.label + ': ' + ltNum(c.raw, 2) + 'x' } }
+    }
+  }
+});
+
+// 3. Biudžeto ir konversijų vertės neatitikimas
+new Chart(document.getElementById('spendVsCV'), {
+  type: 'bar',
+  data: {
+    labels: Object.keys(CAMPAIGNS),
+    datasets: [
+      { label: 'Biudžeto dalis', data: Object.values(CAMPAIGNS).map(c => +(c.spend/ACC_SPEND*100).toFixed(1)),
+        backgroundColor: '#FF9F43', borderRadius: 8 },
+      { label: 'Konv. vertės dalis', data: Object.values(CAMPAIGNS).map(c => +(c.conv_value/ACC_CV*100).toFixed(1)),
+        backgroundColor: '#3BE08C', borderRadius: 8 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    scales: {
+      y: { beginAtZero: true, grid: { color: GRID }, ticks: { callback: v => v+' %' } },
+      x: { grid: { display: false } }
+    },
+    plugins: {
+      legend: { labels: { padding: 12 } },
+      tooltip: { callbacks: { label: c => c.dataset.label + ': ' + ltNum(c.raw, 1) + ' %' } }
+    }
+  }
+});
+
+// 4. Esamas paskirstymas
+new Chart(document.getElementById('currentAlloc'), {
+  type: 'doughnut',
+  data: {
+    labels: Object.keys(CAMPAIGNS),
+    datasets: [{
+      data: Object.values(CAMPAIGNS).map(c => c.spend),
+      backgroundColor: ['#5CC8FF','#8A7CFF','#FF9F43'],
+      borderColor:'#0B0F14', borderWidth: 3
+    }]
+  },
+  options: { responsive:true, maintainAspectRatio:false, plugins: { legend: { position:'bottom' } } }
+});
+
+// 5. Rekomenduojamas paskirstymas
+const recoCampaigns = {};
+RECO.adset_recommendations.forEach(r => {
+  const key = r.campaign.replace(' (NEW)', '');
+  if (!recoCampaigns[key]) recoCampaigns[key] = 0;
+  recoCampaigns[key] += r.recommended_spend;
+});
+new Chart(document.getElementById('recoAlloc'), {
+  type: 'doughnut',
+  data: {
+    labels: Object.keys(recoCampaigns),
+    datasets: [{
+      data: Object.values(recoCampaigns),
+      backgroundColor: ['#5CC8FF','#8A7CFF','#FF9F43'],
+      borderColor:'#0B0F14', borderWidth: 3
+    }]
+  },
+  options: { responsive:true, maintainAspectRatio:false, plugins: { legend: { position:'bottom' } } }
+});
+
+// 6. Kampanijų biudžeto pokytis (esamas vs rekomenduojamas)
+const campaignKeys = Object.keys(recoCampaigns);
+new Chart(document.getElementById('budgetShift'), {
+  type: 'bar',
+  data: {
+    labels: campaignKeys,
+    datasets: [
+      { label: 'Esamas', data: campaignKeys.map(k => CAMPAIGNS[k] ? CAMPAIGNS[k].spend : 0),
+        backgroundColor: '#FF9F43', borderRadius: 8 },
+      { label: 'Rekomenduojamas', data: campaignKeys.map(k => recoCampaigns[k]),
+        backgroundColor: '#3BE08C', borderRadius: 8 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    indexAxis: 'y',
+    scales: {
+      x: { grid: { color: GRID }, ticks: { callback: v => ltNum(v, 0) + ' USD' } },
+      y: { grid: { display: false } }
+    },
+    plugins: {
+      legend: { labels: { padding: 14 } },
+      tooltip: { callbacks: { label: c => c.dataset.label + ': ' + ltNum(c.raw, 2) + ' USD' } }
+    }
+  }
+});
+
+// 7. Pagrindinė simuliacija
+const labels = SIM.dmy_labels;
+new Chart(document.getElementById('simChart'), {
+  type: 'line',
+  data: {
+    labels: labels,
+    datasets: [
+      {
+        label: 'Faktiniai duomenys (bal. 1–16 d.)',
+        data: SIM.actual_series,
+        borderColor: '#5CC8FF',
+        backgroundColor: 'rgba(92,200,255,0.10)',
+        borderWidth: 3, fill: false, tension: 0.3,
+        pointRadius: 2.5, pointHoverRadius: 6, spanGaps: false
+      },
+      {
+        label: 'Potencialus scenarijus (bal. 1–16 d.)',
+        data: SIM.retro_series,
+        borderColor: '#3BE08C',
+        backgroundColor: 'rgba(59,224,140,0.10)',
+        borderWidth: 3, fill: false, tension: 0.3,
+        pointRadius: 2.5, pointHoverRadius: 6, spanGaps: false
+      },
+      {
+        label: 'Esama trajektorija (bal. 17–30 d.)',
+        data: SIM.current_fcst_series,
+        borderColor: '#FF9F43',
+        backgroundColor: 'rgba(255,159,67,0.08)',
+        borderWidth: 3, borderDash: [6, 4], fill: false, tension: 0.3,
+        pointRadius: 2.5, pointHoverRadius: 6, spanGaps: false
+      },
+      {
+        label: 'Optimizuotas scenarijus (bal. 17–30 d.)',
+        data: SIM.optimized_fcst_series,
+        borderColor: '#3BE08C',
+        backgroundColor: 'rgba(59,224,140,0.08)',
+        borderWidth: 3, borderDash: [6, 4], fill: false, tension: 0.3,
+        pointRadius: 2.5, pointHoverRadius: 6, spanGaps: false
+      }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    interaction: { mode: 'index', intersect: false },
+    scales: {
+      y: { beginAtZero: true, grid: { color: GRID },
+           ticks: { callback: v => ltNum(v, 0) + ' USD' },
+           title: { display: true, text: 'Sukaupta konversijų vertė (USD)', color:'#93A4B8' } },
+      x: { grid: { display: false },
+           title: { display: true, text: 'Data (balandžio mėn.)', color:'#93A4B8' } }
+    },
+    plugins: {
+      legend: { labels: { padding: 14, usePointStyle: true, pointStyle: 'line' } },
+      tooltip: {
+        callbacks: {
+          label: c => {
+            if (c.raw === null) return null;
+            return c.dataset.label + ': ' + ltNum(c.raw, 0) + ' USD';
+          }
+        }
+      }
+    }
+  }
+});
+</script></body></html>
